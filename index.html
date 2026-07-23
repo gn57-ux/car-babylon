@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
         name="description"
-        content="使用 TRELLIS 2 生成并在 Babylon.js 中实时展示的 3D 汽车模型"
+        content="使用 Codex 与 Blender MCP 创建，并在 Babylon.js 中实时展示的现代商业街景"
     />
-    <title>TRELLIS 2 × Babylon.js 汽车展示</title>
+    <title>Codex × Blender × Babylon.js 商业街景</title>
     <style>
         :root {
             color-scheme: dark;
@@ -81,6 +81,55 @@
             font-size: 12px;
             white-space: nowrap;
             backdrop-filter: blur(14px);
+        }
+
+        .view-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: auto;
+        }
+
+        .focus-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid rgba(121, 168, 255, 0.38);
+            border-radius: 999px;
+            background: rgba(8, 14, 31, 0.78);
+            color: #e8efff;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(16px);
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .focus-button:hover {
+            border-color: rgba(139, 183, 255, 0.8);
+            background: rgba(18, 32, 67, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .focus-button:focus-visible {
+            outline: 2px solid #8bb7ff;
+            outline-offset: 3px;
+        }
+
+        .focus-icon {
+            width: 8px;
+            height: 8px;
+            border: 2px solid #8bb7ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(121, 168, 255, 0.75);
+        }
+
+        .focus-button.active .focus-icon {
+            background: #8bb7ff;
         }
 
         .bottom-panel {
@@ -183,6 +232,10 @@
                 display: none;
             }
 
+            .topbar {
+                align-items: flex-start;
+            }
+
             .bottom-panel {
                 right: 16px;
                 bottom: 16px;
@@ -200,23 +253,37 @@
 <body>
     <header class="topbar">
         <div>
-            <p class="eyebrow">AI GENERATED 3D ASSET</p>
-            <h1>TRELLIS 2 汽车模型展示</h1>
+            <p class="eyebrow">AI ASSISTED DIGITAL TWIN</p>
+            <h1>城市街景汽车展台</h1>
         </div>
-        <div class="badge">Babylon.js · WebGL 实时渲染</div>
+        <div class="view-tools">
+            <div class="badge">Babylon.js · WebGL 实时渲染</div>
+            <button
+                id="focusButton"
+                class="focus-button active"
+                type="button"
+                aria-pressed="true"
+            >
+                <span class="focus-icon" aria-hidden="true"></span>
+                <span class="button-label">自由浏览</span>
+            </button>
+        </div>
     </header>
 
-    <canvas id="renderCanvas" aria-label="3D 汽车模型交互展示"></canvas>
+    <canvas id="renderCanvas" aria-label="现代商业街三维交互场景"></canvas>
 
     <div class="bottom-panel">
         <div id="statusText" class="status">正在初始化 3D 场景…</div>
-        <div class="controls">拖动旋转 · 滚轮缩放 · 停止操作后自动巡航</div>
+        <div class="controls">
+            <span id="viewModeText">汽车展示模式 · 镜头自动环绕</span><br />
+            拖动旋转 · 滚轮缩放 · 右键拖动平移
+        </div>
     </div>
 
     <div id="loading" class="loading">
         <div class="loading-card">
             <div class="spinner"></div>
-            <span>正在加载 3D 汽车模型</span>
+            <span>正在加载现代商业街景</span>
         </div>
     </div>
 
